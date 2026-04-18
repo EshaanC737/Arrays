@@ -1,0 +1,106 @@
+import random 
+Array = [1 , 5, 2, 5, 2,45,8, 2, 98, 5]
+print("This an array tool to observe sorts and searches")
+
+
+def InsertionSort(array):
+    count = 0
+    for i in range (1, len(array)):
+        while array[i-1] > array[i] and i > 0:
+            array[i],array[i-1] = array[i-1],array[i]
+            i = i - 1
+            count = count + 1
+    
+    print("your sorted array is")
+    print(array)
+    print("sorted in ", count, "counts")
+    return
+
+def LinearSearch(search):
+    count = 0
+    for i in range (len(Array)):
+        if Array[i] == search:
+            print("your number was found at position" , i + 1)
+            print("it took", i + 1, "attempts")
+            return
+        elif i + 1 == len(Array):
+            print("your number was not found")
+            return
+
+        
+def BinarySearch(search):
+    print("binary search requires the array to be sorted, therefore insertion sort now is being used")
+    count = 0
+    Found = False
+    UpperB = len(Array) - 1
+    LowerB = 0
+    InsertionSort(Array)
+    counter = 0
+    midpoint = (len(Array)//2)
+    while Found == False and LowerB <= UpperB:
+        if Array[midpoint] == search:
+            print("the number was found at position" , midpoint)
+            print("it took", count,"attempts")
+            Found = True
+            return
+        elif Array[midpoint] < search:
+            LowerB = midpoint + 1
+            midpoint = ((LowerB + UpperB)//2)
+            counter = counter + 1
+            count = count + 1
+        elif Array[midpoint] > search:
+            counter = counter + 1
+            UpperB = midpoint - 1
+            midpoint = ((LowerB + UpperB)//2)
+            counnt = count + 1
+    print("your number was not found")
+            
+        
+def BubbleSort(array):
+    count = 0
+    for i in range(0, len(array)):
+        sorted = False
+        for j in range(0,len(array) - 1):
+            if array[j] > array[j+1]:
+                array[j],array[j+1] = array[j+1], array[j]
+                count = count + 1
+                sorted = True
+        if sorted == False:
+            print ("your array is sorted", array)
+            print("it was sorted in", count, "counts")
+            return
+        
+        
+choice2 = int(input("Do you want to generate a new array or use the basic one? Type 0 for Basic and 1 for New"))
+if choice2 == 0:
+    print("You have decided to use the Basic Array, your array is", Array)
+if choice2 == 1:
+    print("You have decided to use the new array")
+    lengtharr = int(input("What length would you like your new array to be? Choose a length ranging from 1 to 20"))
+    Array.clear()
+    for i in range(0,lengtharr):
+        p = random.randint(1,100)
+        Array.append(p)
+        
+    print("your newly generated array with lenghth", lengtharr, "is :")
+    print(Array)
+    
+
+choice = 100
+quit = False
+while quit == False:
+    choice = int(input("Type 0 - Linear Search, 1 - Insertion Sort, 2 - Bubble Sort, 3 - Binary Search, 4 - exit"))
+    if choice > 4:
+            print("Type a valid choice")
+    elif choice == 0:
+            searching = int(input("what number do you want to search for"))
+            LinearSearch(searching)
+    elif choice == 1:
+            InsertionSort(Array)
+    elif choice == 2:
+            BubbleSort(Array)
+    elif choice == 3:
+            searching = int(input("what number do you want to search for"))
+            BinarySearch(searching)
+    elif choice == 4:
+            quit = True
